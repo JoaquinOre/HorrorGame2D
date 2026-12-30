@@ -1,48 +1,46 @@
-using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using static UnityEditor.PlayerSettings;
 
 public class objetos : Objetos
 {
-    
+    private bool grab;
 
     public void Update()
     {
-        Move();
+        if (grab)
+        {
+            Move();
+            if (mouse != null && mouse.clickLeftAction.action.WasReleasedThisFrame())
+                grab = false;
+            return;
+        }
+
+        Grab();
         ObjetoClave();
     }
+
     public override void Move()
     {
-        if (canInteract && objetoClave == false) {
-            if (mouse.clickLeftAction.action.IsPressed()) {
-
-                transform.position = mouse.transform.position;
-            }
-        }
-
+        if (mouse != null)
+            transform.position = mouse.transform.position;
     }
 
-    public override void ObjetoClave() {
-        if (objetoClave) {
+    public void Grab()
+    {
+        if (!canInteract || objetoClave || mouse == null) return;
 
-            if (canInteract && canGrab)
-            {
-                if (mouse.clickLeftAction.action.IsPressed())
-                {
-                    grabbed = true;
-                    gameObject.SetActive(false);
-                    Debug.Log("cogiste el objeto");
-                }
-            }
-
-        }
-    
+        if (mouse.clickLeftAction.action.WasPressedThisFrame())
+            grab = true;
     }
-    
-        
-    
 
+    public override void ObjetoClave()
+    {
+        if (!objetoClave || !canInteract || !canGrab || mouse == null) return;
 
-
+        if (mouse.clickLeftAction.action.WasPressedThisFrame())
+        {
+            grabbed = true;
+            gameObject.SetActive(false);
+            Debug.Log("cogiste el objeto");
+        }
+    }
 }
