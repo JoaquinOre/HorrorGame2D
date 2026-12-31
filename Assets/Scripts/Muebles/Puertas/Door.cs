@@ -1,67 +1,48 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Door : MonoBehaviour
+public class Door : Interactable
 {
-    public bool isClosed;
-    [SerializeField] InputActionReference Interact;
-    [SerializeField] PlayerObject playerObject;
+    [SerializeField] private string requiredItemName = "Key";
+    [SerializeField] private string lockedMessage = "Necesitas una llave.";
+    [SerializeField] private string openedMessage = "La puerta ya está abierta.";
+    [SerializeField] private InputActionReference interact;
+
     Animator animator;
-    private bool canInteract; 
-    void Start()
+
+    protected override void Start()
     {
+        base.Start();
+        
+            
         animator = GetComponent<Animator>();
         animator.Play("Close");
     }
-
-
-    protected virtual void OnTriggerEnter2D(Collider2D other)
+    public override string Info()
     {
-        if (other.CompareTag("Player"))
-        {
-            canInteract = true;
-
-        }
-    
+        if (isDone) return openedMessage;
+        return message;
     }
 
-    protected virtual void OnTriggerExit2D(Collider2D other)
+    public override void Action()
     {
-        if (other.CompareTag("Player"))
-        {
-            canInteract = false;
-        }
-        
-    }
+        if (isDone) return;
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (Interact.action.WasPressedThisFrame() && canInteract) {
-            if (isClosed && playerObject.Key)
+        if (controller != null &&
+            controller.Items.TryGetValue(requiredItemName, out int count) &&
+            count > 0)
+        {
+            if (interact.action.WasPressedThisFrame() && canInteract)
             {
-
+                isDone = true;
+                Debug.Log("Puerta abierta con " + requiredItemName);
                 animator.Play("Open");
-                NextEscene();
-
-            }
-            else if (!isClosed) {
-
-                animator.Play("Open");
-                NextEscene();
             }
         }
-
-    }
-
-
-    private IEnumerator NextEscene() { 
-
-
-    
-        yield return new WaitForSeconds(2);
-        Debug.Log("cambiaste de scena");
-    
+        else
+        {
+            if (interact.action.WasPressedThisFrame() && canInteract)
+                Debug.Log(lockedMessage);
+        }
     }
 }

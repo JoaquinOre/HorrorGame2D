@@ -5,6 +5,7 @@ public abstract class Interactable : MonoBehaviour
     public string message = "Press E to pick";
     public bool isDone;
     public GameController controller;
+    public bool canInteract;
     protected virtual void Start()
     {
         controller = GameObject.FindAnyObjectByType<GameController>();
@@ -19,4 +20,33 @@ public abstract class Interactable : MonoBehaviour
     
         
     }
+
+    public void Update()
+    {
+        Action();
+    }
+
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+
+        if (collision.CompareTag("Player") || collision.CompareTag("Mouse"))
+        {
+
+            canInteract = true;
+
+        }
+    }
+
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player") || collision.CompareTag("Mouse"))
+        {
+
+            canInteract = false;
+
+        }
+    }
+
 }

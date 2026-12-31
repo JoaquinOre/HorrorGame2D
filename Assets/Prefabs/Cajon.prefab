@@ -158,6 +158,11 @@ MonoBehaviour:
   Moving: 0
   grabbed: 0
   canGrab: 0
+  spriteRenderer: {fileID: 0}
+  blockingMask:
+    serializedVersion: 2
+    m_Bits: 0
+  playerObject: {fileID: 0}
 --- !u!1 &1203137455574441997
 GameObject:
   m_ObjectHideFlags: 0
@@ -626,6 +631,11 @@ MonoBehaviour:
   Moving: 0
   grabbed: 0
   canGrab: 0
+  spriteRenderer: {fileID: 0}
+  blockingMask:
+    serializedVersion: 2
+    m_Bits: 0
+  playerObject: {fileID: 0}
 --- !u!1 &1791416148938683633
 GameObject:
   m_ObjectHideFlags: 0
@@ -1050,6 +1060,11 @@ MonoBehaviour:
   Moving: 0
   grabbed: 0
   canGrab: 0
+  spriteRenderer: {fileID: 0}
+  blockingMask:
+    serializedVersion: 2
+    m_Bits: 0
+  playerObject: {fileID: 0}
 --- !u!1 &4423947375337324893
 GameObject:
   m_ObjectHideFlags: 0
@@ -1197,9 +1212,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3525592397828577701}
   - component: {fileID: 8430797913381925915}
-  - component: {fileID: 1574964490137209828}
   - component: {fileID: 5250299778151515133}
   - component: {fileID: 8879827708312152686}
+  - component: {fileID: 8331081667272086272}
   m_Layer: 0
   m_Name: llave
   m_TagString: Objeto
@@ -1282,24 +1297,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1574964490137209828
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4657074958809049617}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70371c7775738074c98159360fe3cf1f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::objetos
-  canInteract: 0
-  mouse: {fileID: 4047595765433965036}
-  objetoClave: 1
-  Moving: 0
-  grabbed: 0
-  canGrab: 0
 --- !u!61 &5250299778151515133
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1373,6 +1370,26 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &8331081667272086272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4657074958809049617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2161907b42c66d54d86fff37031b1142, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Items
+  message: Press E to pick
+  isDone: 0
+  controller: {fileID: 0}
+  ItemName: Key
+  ItemID: 1
+  ItemPrefab: {fileID: 0}
+  ammount: 1
+  Interact: {fileID: 292306151738242906, guid: f0d11e437c6e24d4db702853772c161f, type: 3}
 --- !u!1 &4927221852691215590
 GameObject:
   m_ObjectHideFlags: 0
@@ -1808,3 +1825,8 @@ MonoBehaviour:
   Moving: 0
   grabbed: 0
   canGrab: 0
+  spriteRenderer: {fileID: 0}
+  blockingMask:
+    serializedVersion: 2
+    m_Bits: 0
+  playerObject: {fileID: 0}
