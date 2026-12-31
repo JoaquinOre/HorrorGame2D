@@ -707,7 +707,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.14219642, y: 0.071499996, z: -3.27}
+  m_LocalPosition: {x: -0.14587784, y: 0.071499996, z: -3.27}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -785,6 +785,7 @@ GameObject:
   - component: {fileID: 566551556}
   - component: {fileID: 566551558}
   - component: {fileID: 566551559}
+  - component: {fileID: 566551560}
   m_Layer: 0
   m_Name: Puerta
   m_TagString: Untagged
@@ -901,8 +902,55 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91a05c650947c59429dacb122d8a62a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
-  Interact: {fileID: 1781555164194001046, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  isClosed: 0
+  Interact: {fileID: 3636179472878356237, guid: f0d11e437c6e24d4db702853772c161f, type: 3}
   playerObject: {fileID: 1809049125}
+--- !u!61 &566551560
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 566551555}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.0023051798, y: -0.009127274}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.32719803, y: 0.6467129}
+  m_EdgeRadius: 0
 --- !u!1 &609642431
 GameObject:
   m_ObjectHideFlags: 0
@@ -1977,17 +2025,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.54, y: 0.25}
   m_EdgeRadius: 0
---- !u!114 &1587524201 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1574964490137209828, guid: c969333d127baca4d9d7c56ae5e7cd95, type: 3}
-  m_PrefabInstance: {fileID: 125016023}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1587524193}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70371c7775738074c98159360fe3cf1f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::objetos
 --- !u!1 &1701746611 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1449525123381328557, guid: c969333d127baca4d9d7c56ae5e7cd95, type: 3}
@@ -2202,7 +2239,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9944f6f65efcd924bbb1bcccc1e17f95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerObject
-  objetos: {fileID: 1587524201}
   Key: 0
 --- !u!1 &1895551474
 GameObject:
