@@ -8,6 +8,7 @@ public class Personaje : MonoBehaviour
     [SerializeField] public float acceleration = 22f;
     [SerializeField] public float turnSnapSpeed = 2f; 
     [SerializeField] private InputActionReference move;
+     
 
     private Rigidbody2D rb;
     private Vector2 moveDirection;
