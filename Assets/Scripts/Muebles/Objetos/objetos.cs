@@ -7,6 +7,7 @@ public class objetos : Objetos
     [Header("Prioridad visual en el cajón")]
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private LayerMask blockingMask; // Capa de objetos movibles que pueden tapar
+    [SerializeField] PlayerObject playerObject;
 
     private bool grab;
 
@@ -127,8 +128,10 @@ public class objetos : Objetos
     {
         if (!canGrab) return;
 
+
         grabbed = true;
         gameObject.SetActive(false);
+        playerObject.Key = true;
         Debug.Log("cogiste el objeto");
     }
 }

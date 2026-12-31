@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5646656feff673444829d55cfd5671b1
+guid: b6b99a7bbefeb6b498cb5eaceb5beeab
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6855218837941648915
-    second: puerta_0
+      213: 5545659470531511529
+    second: puerta 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -102,23 +102,45 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: puerta_0
+      name: puerta 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 66
+        width: 33
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: de10ce299ce5dd0a0800000000000000
-      internalID: -6855218837941648915
+      spriteID: 9e4cf4208e326fc40800000000000000
+      internalID: 5545659470531511529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: puerta 1_1
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 0
+        width: 33
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34f27b37e6ee4a7458d67fcfd077d660
+      internalID: 1556677181
       vertices: []
       indices: 
       edges: []
@@ -127,7 +149,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 8834958b9c58b4c4ca9fb0c534b41db7
     internalID: 0
     vertices: []
     indices: 
@@ -135,9 +157,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":33.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      puerta_0: -6855218837941648915
+      puerta 1_0: 5545659470531511529
+      puerta 1_1: 1556677181
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
