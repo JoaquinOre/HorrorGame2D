@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public abstract class Interactable : MonoBehaviour
 {
@@ -6,6 +7,8 @@ public abstract class Interactable : MonoBehaviour
     public bool isDone;
     public GameController controller;
     public bool canInteract;
+    [SerializeField] public InputActionReference Interact;
+
     protected virtual void Start()
     {
         controller = GameObject.FindAnyObjectByType<GameController>();
